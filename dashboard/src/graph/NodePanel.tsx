@@ -1,4 +1,5 @@
 import { useMemo } from "react"
+import { LABEL } from "@/nav"
 import { safeUrl } from "./model"
 import { connectionsOf } from "./view"
 import type { GraphLink, GraphModel, GraphNode } from "./types"
@@ -12,7 +13,7 @@ export function NodePanel({ node, nodes, links, model, onSelect, onOpenRun, onCl
 }) {
   const conns = useMemo(() => connectionsOf(node.id, nodes, links), [node.id, nodes, links])
   const href = node.url ? safeUrl(node.url) : undefined
-  const where = model.kind === "swarm" ? "Compare" : "Board"
+  const where = model.kind === "swarm" ? LABEL.Compare : LABEL.Board // the on-screen names, not the view keys
   return (
     <aside className="graph-panel graph-sheet" aria-label="Selected node" data-testid="node-panel">
       <span className="graph-sheet-handle" aria-hidden="true" />
