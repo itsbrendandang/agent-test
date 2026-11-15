@@ -8,6 +8,8 @@ export const PROVIDERS: Record<string, ProviderInfo> = {
   openalex: { label: "Found in OpenAlex (scholarly index)", link: "https://openalex.org", linkText: "OpenAlex", place: "OpenAlex", kind: "literature" },
   semanticscholar: { label: "Found in Semantic Scholar", link: "https://www.semanticscholar.org", linkText: "Semantic Scholar", place: "Semantic Scholar", kind: "literature" },
   arxiv: { label: "Found in arXiv (preprints)", link: "https://arxiv.org", linkText: "arXiv", place: "arXiv", kind: "literature" },
+  // A lab protocol from the protocol search: a protocol journal (through Europe PMC or OpenAlex) or protocols.io, so no one site is credited.
+  protocols: { label: "Lab protocol (protocol journals and protocols.io)", place: "published lab protocols (protocol journals and protocols.io)", kind: "literature" },
   chembl: { label: "ChEMBL record", link: "https://www.ebi.ac.uk/chembl/", linkText: "ChEMBL", place: "ChEMBL", kind: "database" },
   clinicaltrials: { label: "ClinicalTrials.gov record", link: "https://clinicaltrials.gov", linkText: "ClinicalTrials.gov", place: "ClinicalTrials.gov", kind: "database" },
   openfda: { label: "FDA label or report counts (openFDA)", link: "https://open.fda.gov", linkText: "openFDA", place: "openFDA", kind: "database" },
