@@ -236,6 +236,9 @@ describe("the home page: the question box", () => {
     const { onOpen, sent } = show({}, { "POST /api/research": { status: 202, body: { id: "a-20261115000000-0000abcd", thread: "t-1", mode: "demo" } } })
     const box = await screen.findByLabelText("Ask a research question")
     expect(box.getAttribute("rows")).toBe("1") // one line
+    // The welcome heading stays above the box and names its section.
+    expect(screen.getByRole("heading", { level: 2, name: "Let's research together!" })).toBeTruthy()
+    expect(screen.getByRole("region", { name: "Let's research together!" }).contains(box)).toBe(true)
     await userEvent.type(box, "Is hERG a risk for KRAS G12C inhibitors?")
     await userEvent.click(screen.getByRole("button", { name: /^Send/ }))
     await waitFor(() => expect(onOpen).toHaveBeenCalledWith("Home"))
