@@ -117,7 +117,7 @@ the key, so a typo cannot switch the limit off.
 | Compare | A team of nine agents against one agent alone, on the same task. |
 | Team review | One review in detail: what each agent said, and how each statement was checked. |
 | Agents | The agents and what each one does. |
-| Graph | One run as a picture of who said what. |
+| Graph | One run as a picture of who said what. It opens on a built-in example: a cancer drug (pembrolizumab) from biomanufacturing to FDA approval, with its interactions, the articles about it that were retracted or corrected, and possible clinical trials. It is built by hand from public records, with no model and no cost, and each statement links to its record. |
 | Agent Log | Every event of the selected run, shown as a group chat. Each agent turn is a message beside the agent's picture and name. Longer reasoning opens with "Show thinking"; other long text, such as an answer draft, opens with "Show more". Tool calls, searches and system steps are small notes between the messages. While a run is live, the log stays on the newest message. Filter by agent or kind of step, search, follow live events, and download the shown log as JSON or CSV. No room picture here; the Lab stays on Overview. |
 | Benchmarks | Our benchmark results set out as an evaluation: model, accuracy with its interval, tokens, time and cost, beside the record to beat. |
 | Settings | Demo or Real, spending limits, and Appearance: Light, Dark, or Match system. |
@@ -196,6 +196,12 @@ it. A mark that rests on one source only says so ("one source only").
 **Team review.** The decision first, then how many statements were checked and how each one did.
 
 ![The Team review screen: the recommendation and the counts of supported, contradicted and unproven statements](docs/images/team-review.png)
+
+**Graph.** The built-in example: a cancer drug from biomanufacturing to FDA approval. One column
+per stage, left to right. Red and amber flags mark articles that were retracted or corrected. It
+is built by hand from public records, not by a run.
+
+![The Graph screen with the pembrolizumab example: eight stages as columns, the team between them, and flagged sources](docs/images/graph-example.png)
 
 **Overview's Agent Lab.** The same run as a scene: who is working and who fetched what.
 This earlier picture shows the room art, not the current three-column layout or the Agent Log.
