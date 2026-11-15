@@ -43,13 +43,19 @@ function NoteIcon({ row }: { row: EventRow }) {
   return <Icon aria-hidden className="chat-note-icon" />
 }
 
-function Note({ row }: { row: EventRow }) {
+/** An agent's name; a button that opens its details when the page offers them. */
+function Who({ row, onAgent }: { row: EventRow; onAgent?: (agentId: string) => void }) {
+  if (!onAgent || row.agentId === "engine") return <strong>{row.agent}</strong>
+  return <button type="button" className="chat-who-btn" onClick={() => onAgent(row.agentId)} aria-label={`Details of ${row.agent}`}><strong>{row.agent}</strong></button>
+}
+
+function Note({ row, onAgent }: { row: EventRow; onAgent?: (agentId: string) => void }) {
   return (
     <li className="event-log-row chat-note" data-kind={row.kind}>
       <NoteIcon row={row} />
       <div className="chat-note-body">
         <div className="chat-note-line">
-          {row.agentId !== "engine" && <strong>{row.agent}</strong>}
+          {row.agentId !== "engine" && <Who row={row} onAgent={onAgent} />}
           {row.agentId === "engine" && <span className="sr-only">{row.agent}: </span>}
           <span className="chat-note-text">{row.text}</span>
           <When at={row.at} />
@@ -75,14 +81,14 @@ function More({ text }: { text: string }) {
   )
 }
 
-function Message({ item }: { item: ChatItem }) {
+function Message({ item, onAgent }: { item: ChatItem; onAgent?: (agentId: string) => void }) {
   const { row, first, last } = item
   const { say, more } = splitMessage(row.text)
   return (
     <li className="event-log-row chat-msg" data-kind={row.kind} data-first={first || undefined} data-last={last || undefined}>
       <div className="chat-face">{first && <AgentAvatar name={row.agentId.replace(/^specialist:/, "")} title={row.agent} size={32} />}</div>
       <div className="chat-body">
-        {first ? <div className="chat-who"><strong>{row.agent}</strong><span>{readableName(row.kind)}</span></div> : <span className="sr-only">{row.agent}: </span>}
+        {first ? <div className="chat-who"><Who row={row} onAgent={onAgent} /><span>{readableName(row.kind)}</span></div> : <span className="sr-only">{row.agent}: </span>}
         <div className="chat-bubble">
           <p>{say || "(no text recorded)"}</p>
           {more && (row.thought
@@ -120,7 +126,7 @@ function kindGroups(rows: readonly EventRow[]): FilterGroup[] {
   return [{ options: [...seen].map(([value, count]) => ({ value, label: readableName(value), count })).sort((a, b) => a.label.localeCompare(b.label)) }]
 }
 
-export function EventLog({ rows, run, connection }: { rows: EventRow[]; run: { id: string; kind: RunKind; provenance?: Provenance }; connection: Connection }) {
+export function EventLog({ rows, run, connection, onAgent }: { rows: EventRow[]; run: { id: string; kind: RunKind; provenance?: Provenance }; connection: Connection; /** Opens an agent's details from its name. */ onAgent?: (agentId: string) => void }) {
   const [filter, setFilterState] = useState<LogFilter>({ agent: "", kind: "", query: "" })
   const [downloadError, setDownloadError] = useState("")
   const agents = useMemo(() => agentGroups(rows), [rows])
@@ -168,7 +174,7 @@ export function EventLog({ rows, run, connection }: { rows: EventRow[]; run: { i
       {!rows.length ? <p className="event-log-empty">{connection === "connecting" ? "Loading event log…" : "No events received for this run yet."}</p> : !shown.length ? <p className="event-log-empty">No events match these filters.</p> : (
         <div className="chat-scroll" ref={thread} onScroll={onScroll}>
           <ol className="event-log-rows chat-thread" aria-label="Run events">
-            {items.map((item) => item.row.note ? <Note key={item.row.id} row={item.row} /> : <Message key={item.row.id} item={item} />)}
+            {items.map((item) => item.row.note ? <Note key={item.row.id} row={item.row} onAgent={onAgent} /> : <Message key={item.row.id} item={item} onAgent={onAgent} />)}
           </ol>
         </div>
       )}

@@ -64,3 +64,6 @@
   .event-log-search, .event-log-select { flex: 1 1 100%; max-width: none; width: 100%; }
   .chat-toggle { min-height: 44px; }
 }
+.chat-who-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.chat-who-btn:hover strong, .chat-who-btn:focus-visible strong { text-decoration: underline; }
+.chat-who-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }

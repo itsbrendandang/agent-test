@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { EngineOffline, PageHead } from "@/components/Shared"
 import { ChatRefused, getCatalog, type Catalog, type CatalogAgent } from "@/home/api"
 import { agentText, skillText } from "@/home/chat"
+import { LatestReview } from "@/details/LatestReview"
 import { AgentAvatar } from "@/lab/AgentAvatar"
 import { problemOf, readEngine, type Problem } from "@/lib/engine"
 import { hasWords } from "@/lib/format"
@@ -145,7 +146,7 @@ export function AgentsView() {
                     </dl>
                     <div className="member-end">
                       <p className="member-foot">{m.foot}</p>
-                      {m.details && (
+                      {(m.details || m.group === "review") && (
                         <Button type="button" variant="outline" size="sm" className="member-details" aria-label={`Details of ${m.name}`} aria-haspopup="dialog" aria-expanded={opened === m.key}
                           onClick={(e) => { opener.current = e.currentTarget; setOpened(m.key); setLastOpened(m.key) }}>Details</Button>
                       )}
@@ -197,6 +198,7 @@ function MemberPanel({ open, member, onClose, returnFocus }: { open: boolean; me
               </dl>
               <p className="member-foot">{member.foot}</p>
               <div className="team-prompt">{member.details}</div>
+              {member.group === "review" && <LatestReview agent={member.agent} />}
             </div>
           </>
         )}
