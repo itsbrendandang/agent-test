@@ -145,7 +145,8 @@ statement is still checked once. It has no hypotheses, specialists, critic or re
 come from searches trending on Google now (Google Trends' free feed, no key, read at most once an
 hour). A word rule keeps the biology and health searches; no model is called. A question names
 only the biology word, never a person in the search. When none is about biology, or the feed
-cannot be read, curated biology questions are shown. On Overview a click fills the box; on
+cannot be read, curated biology questions are shown. The cancer-drug question of the Graph
+example always comes first. On Overview a click fills the box; on
 Research it sends the question. If the engine cannot be reached, the older example questions stay.
 
 Headings use **Bricolage Grotesque**. Cards have rounded corners and offset sticker shadows.
