@@ -41,6 +41,7 @@ import { DEFAULT_MAX_LITERATURE_SEARCHES, literatureLive, literatureOnce } from 
 import { databaseLive, databaseOnce, type DatabaseSource, DEFAULT_MAX_DATABASE_SEARCHES, QUERY_DESCRIPTION, SOURCE_DESCRIPTION, SOURCES } from "../sources/index.ts"
 import { maxSearches, reserveSearch, settleSearch } from "../paid/exaledger.ts"
 import { researchSpentToday } from "../research/spend.ts"
+import { mirrorMemo, mirrorRun } from "../db/supabase.ts"
 import { FirstPass } from "./triage.ts"
 import { buildModels, modelFor } from "../models.ts"
 import { holder, take } from "../runlock.ts"
@@ -751,6 +752,7 @@ async function runLocked(base: BoardConfig, runId: string, mock: boolean, onLog?
       if (missing.length) return { output: [{ type: "text", text: `Memo not saved. Missing or empty "## " sections: ${missing.join(", ")}. Write them from the board's record, then call write_memo again.` }] }
       const dir = runDir(config, runId)
       writeFileSync(`${dir}/memo.md`, args.memo)
+      mirrorMemo(state, `${dir}/memo.md`, args.decision)
       writeFileSync(`${dir}/verification_ledger.json`, JSON.stringify(state.ledger, null, 2))
       log.emit("memo", { type: "memo.written", path: `${dir}/memo.md`, decision: args.decision })
       return { output: [{ type: "text", text: "Memo saved." }], control: { terminate: true } }
@@ -906,6 +908,7 @@ async function answerText(api: ToolExecutionApi, entryId: EntryId): Promise<stri
 
 function saveState(config: BoardConfig, state: RunState) {
   writeFileSync(`${runDir(config, state.runId)}/run.json`, JSON.stringify(state, null, 2))
+  mirrorRun(state) // the database copy, when one is set up (db/supabase.ts); never waits, never throws
 }
 
 export function loadState(config: BoardConfig, runId: string): RunState {
