@@ -39,6 +39,8 @@ import { PaidCallsOff, paidCallsOff, paidState, paidSwitchLocked } from "./paid/
 import { handlePaid } from "./paid/paidswitch.ts"
 import { FatalModelError } from "./providers.ts"
 import { createResearch } from "./research/routes.ts"
+import { directAnswers, previewOn } from "./research/preview.ts"
+import { runManifest } from "./manifest.ts"
 import { search } from "./search/search.ts"
 import { exampleBoards, exampleHits, handleExample } from "./examples.ts"
 
@@ -178,6 +180,9 @@ export function createApp(options: AppOptions = {}) {
         tokenFile: TOKEN_FILE,
         keys: Object.fromEntries(["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "EXA_API_KEY"].map((k) => [k, Boolean(env[k])])),
         meeting: config.meeting, models: config.models,
+        // Direct answers on the Research screen: in Real mode only with RESEARCH_PREVIEW=1 (research/preview.ts).
+        researchPreview: previewOn(env), directAnswers: directAnswers(mockNow(), env),
+        manifest: runManifest(config), // what this engine runs: commit, hashes, versions (npm start compares the commit)
       })
       if (url.pathname === "/api/search") return json(res, 200, [...search(url.searchParams.get("q") ?? "", listRuns()), ...research.hits(url.searchParams.get("q") ?? ""), ...exampleHits(url.searchParams.get("q") ?? "", env)].sort((a, b) => b.startedAt - a.startedAt)) // runs, and saved answers (kind "answer")
       if (url.pathname === "/api/token") return hasToken(req) ? json(res, 200, { ok: true }) : json(res, 401, tokenNeeded("this", TOKEN_FILE))
