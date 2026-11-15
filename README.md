@@ -147,6 +147,11 @@ The same agent, run, source or statement appears on several screens. Each one li
 The address bar always says what is shown, so Back, Forward and a copied link return to it:
 `#Lab/<kind>/<run id>?agent=<name>`, `#Graph/<kind>/<run id>?node=<node id>`, `#Agents/<name>`, `#Board/<run id>`,
 `#Compare/<run id>`. The code is in `dashboard/src/lib/links.ts`.
+| Agents | The agents and what each one does. |
+| Graph | One run as a picture of who said what. It opens on the newest run. First in the run picker, and open by default when there is no run to show, is a built-in example: a cancer drug (pembrolizumab) from biomanufacturing to FDA approval, with its interactions, the articles about it that were retracted or corrected, and possible clinical trials. It is built by hand from public records, with no model and no cost, and each statement links to its record. |
+| Agent Log | Every event of the selected run, shown as a group chat. Each agent turn is a message beside the agent's picture and name. Longer reasoning opens with "Show thinking"; other long text, such as an answer draft, opens with "Show more". Tool calls, searches and system steps are small notes between the messages. While a run is live, the log stays on the newest message. Filter by agent or kind of step, search, follow live events, and download the shown log as JSON or CSV. No room picture here; the Lab stays on Overview. |
+| Benchmarks | Our benchmark results set out as an evaluation: model, accuracy with its interval, tokens, time and cost, beside the record to beat. |
+| Settings | Demo or Real, spending limits, and Appearance: Light, Dark, or Match system. |
 
 The Overview Lab has **three rooms across and two down on wide screens**: Discovery, Planning,
 Experiment bench; Evidence review, Quality control, Report studio. The activity panel sits
@@ -189,6 +194,9 @@ Research answers search the literature in four free sources at once: Europe PMC 
 preprints), OpenAlex, Semantic Scholar and arXiv. A source that fails is skipped and named; a
 paper found twice is listed once. No key is needed. See
 [docs/research-answer.md](docs/research-answer.md#the-flow).
+cannot be read, curated biology questions are shown. The cancer-drug question of the Graph
+example always comes first. On Overview a click fills the box; on
+Research it sends the question. If the engine cannot be reached, the older example questions stay.
 
 Headings use **Bricolage Grotesque**. Cards have rounded corners and offset sticker shadows.
 Body text stays Geist. Fonts ship with the dashboard; none are loaded from an outside font
@@ -254,6 +262,12 @@ nothing replays by itself. Code: `dashboard/src/research/ResearchLive.tsx`.
 **Team review.** The decision first, then how many statements were checked and how each one did.
 
 ![The Team review screen: the recommendation and the counts of supported, contradicted and unproven statements](docs/images/team-review.png)
+
+**Graph.** The built-in example, first in the run picker: a cancer drug from biomanufacturing to FDA approval. One column
+per stage, left to right. Red and amber flags mark articles that were retracted or corrected. It
+is built by hand from public records, not by a run.
+
+![The Graph screen with the pembrolizumab example: eight stages plus a summary column, the team between them, and flagged sources](docs/images/graph-example.png)
 
 **Overview's Agent Lab.** The same run as a scene: who is working and who fetched what.
 This earlier picture shows the room art, not the current three-column layout or the Agent Log.
