@@ -223,6 +223,7 @@
 
 /* ── The Lab view: one compact toolbar, then the scene and the panel filling the window ── */
 .lab-page { gap: 8px; }
+.lab-page .event-log-heading h2 { font-size: 20px; font-weight: 650; } /* the same page title size and weight as Team review and Compare */
 .lab-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; font-size: 13px; }
 .lab-picker { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 260px; }
 .lab-picker select { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 8px; border: 1px solid var(--lab-wall); border-radius: var(--radius-control, 8px); background: var(--surface, #fff); color: var(--lab-ink); min-width: 0; width: 100%; max-width: 560px; min-height: 32px; text-overflow: ellipsis; }

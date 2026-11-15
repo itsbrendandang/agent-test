@@ -162,6 +162,8 @@ export function HomeView({ onOpen }: { onOpen: (view: "Compare" | "Board") => vo
   }, [start, catalog])
 
   // Enter sends, Shift+Enter is a new line, and Enter that confirms an input-method choice (Japanese, Chinese, Korean) does not send: PromptInputTextarea does this.
+  /** Put a suggested question in the box to read or edit; nothing is sent until Send. */
+  const fill = (question: string) => { setText(question); setProblem(undefined); box.current?.focus() }
   const clear = () => { asking.current?.abort(); thread.current = undefined; setTurns([]); setSending(undefined); setProblem(undefined); setText(""); box.current?.focus() }
   const openRun = (kind: "swarm" | "board", id: string) => { setOpen(kind, id); onOpen(viewOfKind(kind)) }
   /** The plan of one reply, asked for again at another effort. The reply is replaced only when a new plan arrives. */
@@ -347,7 +349,8 @@ export function HomeView({ onOpen }: { onOpen: (view: "Compare" | "Board") => vo
           {empty && (
             <div className="search-start">
               <Suggestions className="search-examples" role="group" aria-label="Example questions">
-                {EXAMPLES.map((q) => <Suggestion key={q} suggestion={q} className="btn" onClick={(question) => void send(question)} />)}
+                {/* A suggestion fills the box, as on the Overview: in Real mode a send costs money, so it is never one click. */}
+                {EXAMPLES.map((q) => <Suggestion key={q} suggestion={q} className="btn" onClick={fill} />)}
               </Suggestions>
               {catalog === null && (
                 <p className="search-demo" role="alert">
