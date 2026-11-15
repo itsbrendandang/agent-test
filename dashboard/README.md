@@ -39,7 +39,7 @@ addresses still work (`#Experiments`, `#Swarm`, `#Worlds`, and the on-screen wor
 
 | Label (navigation) | Key (address) | File | What it shows |
 |---|---|---|---|
-| Research | `Home` | `HomeView.tsx`, `src/research/`, `src/home/` | The conversation: ask a question, watch the work, read the answer with its sources. |
+| Research | `Home` | `HomeView.tsx`, `src/research/`, `src/home/` | The conversation: ask a question, watch the work in the live Agent Lab beside it (`research/ResearchLive.tsx`), read the answer with its sources. |
 | Saved research | `Runs` | `ExperimentsView.tsx` | Everything that was researched, newest first, with keyword search. Runs of the same brief are one row with their history. |
 | Compare | `Compare` | `SwarmView.tsx` | One agent alone and a team of nine on the same task, side by side. Start a run here (see below). |
 | Team review | `Board` | `BoardView.tsx` | One team review: the decision, how many statements were checked and why the rest were not, the discussion, the sources. |
