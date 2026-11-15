@@ -179,6 +179,9 @@ describe("Graph view", () => {
     expect(within(await firstRow()).getAllByRole("button")[0]).toHaveAttribute("aria-pressed", "true")
     fireEvent.click(within(panel).getByRole("button", { name: /Open this run in Board/ }))
     expect(location.hash).toBe("#Board/r1") // the review's own address: App hands the run to the Board view
+    fireEvent.click(within(panel).getByRole("button", { name: /Open this run in Team review/ }))
+    expect(sessionStorage.getItem("open.board")).toBe("r1")
+    expect(location.hash).toBe("#Board")
   })
 
   it("links a swarm run to Compare", async () => {

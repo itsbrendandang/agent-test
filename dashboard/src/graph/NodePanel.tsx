@@ -1,6 +1,7 @@
 import { useMemo } from "react"
 import { hasCard } from "@/lab/agentFocus"
 import { agentLink, logLink } from "@/lib/links"
+import { LABEL } from "@/nav"
 import { safeUrl } from "./model"
 import { connectionsOf } from "./view"
 import type { GraphLink, GraphModel, GraphNode } from "./types"
@@ -18,6 +19,7 @@ export function NodePanel({ node, nodes, links, model, onSelect, onOpenRun, onCl
   // A team member of a review: its messages in the Agent Log and its card in Agents. (A benchmark run's agent nodes are
   // model groups, not roles, so they have neither.)
   const member = model.kind === "board" && node.kind === "agent" && node.id.startsWith("agent:") ? node.id.slice("agent:".length) : undefined
+  const where = model.kind === "swarm" ? LABEL.Compare : LABEL.Board // the on-screen names, not the view keys
   return (
     <aside className="graph-panel graph-sheet" aria-label="Selected node" data-testid="node-panel">
       <span className="graph-sheet-handle" aria-hidden="true" />
