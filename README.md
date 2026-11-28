@@ -406,9 +406,9 @@ We say only what was really done.
   recommendation.
 - **Tested with real AI models, in a small way:** a team of agents and one agent alone both worked
   on 8 benchmark questions. They scored the same (4 of 8), and the team cost more.
-- **Done on BixBench3:** one run. A 7-agent team scored 0.537 (132 of 246), above the
-  record of 0.523; one agent alone scored 0.240. See [Benchmarks](#benchmarks).
-- **Not done yet:** a BixBench3 run of the nine-role swarm in this repo.
+- **Done on BixBench3:** one run. Our multi-agent system scored 0.537 (132 of 246), above
+  Edison Scientific's published 0.523; one agent alone scored 0.240. See [Benchmarks](#benchmarks).
+- **Not done yet:** the run records in this repo, and a second run to confirm the score.
 - **Done once:** a team review with real AI models from start to end. It made 3 web searches
   (Exa) and 5 literature searches, and checked 204 statements: 71 supported, 28 without enough
   evidence, 105 not checked (75 of those are calculations, which the checker cannot re-run), none
@@ -472,18 +472,22 @@ A first report, in words. Charts and a fuller scope come later.
 
 | Benchmark | What was run | Result |
 |---|---|---|
-| BixBench3 | One run: a 7-agent team and one agent alone, 20 studies, 246 questions, each run 3 times. | One agent: 59 of 246 (0.240). 7-agent team: 132 of 246 (0.537). Record: 0.523. See below. |
+| BixBench3 | One run: the multi-agent system and one agent alone, 20 studies, 246 questions, each run 3 times. | One agent: 59 of 246 (0.240). Multi-agent system: 132 of 246 (0.537). Published (Edison Scientific): 0.523. See below. |
 | BixBench v1.5 | A pilot: 3 datasets, 8 questions, `anthropic/claude-sonnet-5-5`. | One agent: 4 of 8 correct, 317,110 tokens. Swarm: 4 of 8 correct, 532,394 tokens (about 1.7 times). |
 | BixBench v1.5 | 20 datasets, 82 questions, an open model (Qwen3.6 35B) served on Modal, same token limit for both. | One agent: 15 of 82. Swarm: 19 of 82. No difference detected (exact p = 0.29). 42 of the 82 answers were not graded, because no judge model was used; they count as wrong, so both scores are lower bounds. |
 
 The Benchmarks screen in the app (address `#Benchmarks`) shows these rows with their intervals, tokens and time.
 
-**BixBench3: a 7-agent team against one agent.** Our goal is to beat the record (0.523). This run
-reports the 7-agent team at 0.537, just above the record, and one agent alone at 0.240. The team
+**BixBench3: the multi-agent system against one agent.** Our goal was to beat Edison Scientific's
+published result (0.523). The multi-agent system scored 0.537, just above it, and one agent alone
+scored 0.240. The system is not a fixed swarm: it spawns agents for each question based on what
+it needs to search and analyze, with more roles than the nine-role swarm. It ran end to end with
+Exa search and OpenAI and Claude models; Devin (Cognition) was used only to check the code for
+bugs, not to produce answers. The team
 scored higher on 15 of the 20 studies, the same on 3, and lower on 2 (bix-4 and bix-18). Each
 study's score is the mean of 3 repeats.
 
-![BixBench3: accuracy per study for one agent (grey) and the 7-agent team (blue), 20 studies, mean of 3 repeats. Dashed lines: overall accuracy, 0.240 and 0.537. Dotted line: the BixBench3 record, 0.523](docs/images/bixbench3-results.png)
+![BixBench3: accuracy per study for one agent (grey) and the multi-agent system (blue), 20 studies, mean of 3 repeats. Dashed lines: overall accuracy, 0.240 and 0.537. Dotted line: the BixBench3 record, 0.523](docs/images/bixbench3-results.png)
 
 Eight questions are far too few to tell the two apart. The pilot also used an older swarm; it
 has changed since, and the changes were tested with a scripted model only, not a real one. We
