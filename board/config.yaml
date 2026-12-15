@@ -6,9 +6,9 @@
 
 meeting:
   max_minutes: 15          # wall clock for one deliberation; the lead is told to wrap up after this
-  max_usd: 5               # spend cap for one deliberation (all agents + checkers)
+  max_usd: 25              # spend cap for one deliberation (all agents + checkers)
   max_rounds: 4            # lead -> board broadcasts before final positions are forced
-  daily_usd: 20            # cap across all runs started today (finished, failed, paused, running); starts and resumes are refused once reached
+  daily_usd: 250           # cap across all runs started today (finished, failed, paused, running); starts and resumes are refused once reached
   lead_turns: 20           # model calls the lead may make in one run
   member_turns: 6          # model calls each board member may make per question
   max_escalations: 12      # OpenAI + Claude Code checks per run (the expensive checkers)
@@ -103,7 +103,7 @@ board:                       # order = speaking order in the transcript; remove 
 # the statement checker on checkers.first_pass.alt and the critic on `rival` (both must be another vendor than the writer).
 # Every dollar counts against meeting.daily_usd above, and every Exa search against meeting.exa_ceiling_usd.
 research:
-  time_limit_seconds: 120    # wall clock for one answer; past it the answer ends with what it has and says so
+  time_limit_seconds: 180    # wall clock for one answer; past it the answer ends with what it has and says so
   max_question_chars: 2000
   max_in_progress: 3         # answers being written at once, over all callers
   per_origin_per_minute: 6   # questions one browser origin may ask a minute

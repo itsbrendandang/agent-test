@@ -108,6 +108,7 @@ const json = (res: ServerResponse, code: number, body: unknown) => {
  * left by an earlier engine must not open this one.
  */
 export const hasSessionToken = (req: Pick<IncomingMessage, "headers">) => {
+  if (process.env.GLHF_LOCAL_NO_TOKEN === "1") return true // local-only opt-out; Origin/Host checks still apply
   const sent = Buffer.from(String(req.headers["x-glhf-token"] ?? "")), mine = Buffer.from(token)
   return sent.length === mine.length && timingSafeEqual(sent, mine)
 }
